@@ -1,0 +1,145 @@
+:root {
+  --bg: #0b0b12;
+  --text: #eaeaf0;
+  --muted: #a9acc3;
+  --card: #12121b;
+  --accent: #9b87f5;
+  --accent-2: #00d4ff;
+}
+
+:root.light {
+  --bg: #ffffff;
+  --text: #0f1222;
+  --muted: #4a4f62;
+  --card: #f5f7fb;
+  --accent: #6b5cd6;
+  --accent-2: #0089a6;
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Noto Sans", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+* { box-sizing: border-box; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin: 0 0.75rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+}
+
+.nav a:hover { background: rgba(255,255,255,0.05); }
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.select, .button {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+}
+
+.button { cursor: pointer; }
+
+.hero {
+  position: relative;
+  height: 72vh;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(160deg, rgba(155,135,245,0.15) 0%, rgba(0,212,255,0.12) 100%);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+  background: radial-gradient(80% 60% at 50% 40%, rgba(0,0,0,0.0), rgba(0,0,0,0.35));
+}
+
+.heroTitle {
+  font-size: clamp(2rem, 6vw, 4rem);
+  margin: 0;
+}
+
+.heroSubtitle {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.section {
+  margin-top: 3rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.col-6 { grid-column: span 6; }
+.col-12 { grid-column: span 12; }
+
+@media (max-width: 900px) {
+  .col-6 { grid-column: span 12; }
+}
+
+.input, .select, .button, .textarea {
+  width: 100%;
+}
+
+.input, .textarea {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 0.6rem 0.7rem;
+}
+
+.text-muted { color: var(--muted); }
+
+.footer {
+  margin-top: 3rem;
+  padding: 2rem 0;
+  color: var(--muted);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
